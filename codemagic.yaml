@@ -24,6 +24,7 @@ workflows:
         script: |
           rm -rf work && mkdir work
           unzip -q imposter-src.zip -d work
+          cp ios-fix/* work/ios/Shilla/
       - name: Build game (web)
         script: |
           cd work
@@ -36,6 +37,20 @@ workflows:
           sed -i '' -E "s/CURRENT_PROJECT_VERSION: \"[0-9]+\"/CURRENT_PROJECT_VERSION: \"$BUILD_NUMBER\"/" project.yml
           sed -i '' -E "s/MARKETING_VERSION: \"[0-9.]+\"/MARKETING_VERSION: \"$MARKETING_VERSION\"/" project.yml
           xcodegen generate
+      - name: Launch test on simulator
+        script: |
+          set -e
+          cd work/ios
+          xcodebuild -project Shilla.xcodeproj -scheme Shilla -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet build
+          xcrun simctl list devices available -j > /tmp/sims.json
+          UDID=$(python3 -c "import json;d=json.load(open('/tmp/sims.json'))['devices'];k=sorted([r for r in d if 'iOS-' in r and any('iPhone' in x['name'] for x in d[r])],key=lambda r:[int(n) for n in r.split('iOS-')[1].split('-')]);print([x['udid'] for x in d[k[-1]] if 'iPhone' in x['name']][0])")
+          xcrun simctl list devices | grep "$UDID"; xcrun simctl list runtimes
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$(find /tmp/dd/Build/Products -name '*.app' -maxdepth 2 | head -1)"
+          xcrun simctl launch "$UDID" com.imposternight.games
+          sleep 15
+          xcrun simctl io "$UDID" screenshot /tmp/launch.png
+          xcrun simctl spawn "$UDID" launchctl list | grep com.imposternight.games | grep -E '^[0-9]+' || { echo "APP IS NOT RUNNING AFTER LAUNCH"; exit 1; }
       - name: Use signing profiles
         script: xcode-project use-profiles --project work/ios/Shilla.xcodeproj
       - name: Build IPA
@@ -43,6 +58,7 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+      - /tmp/launch.png
     publishing:
       app_store_connect:
         auth: integration
