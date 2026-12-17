@@ -43,13 +43,13 @@ workflows:
           cd work/ios
           xcodebuild -project Shilla.xcodeproj -scheme Shilla -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet build
           xcrun simctl list devices available -j > /tmp/sims.json
-          UDID=$(python3 -c "import json;d=json.load(open('/tmp/sims.json'))['devices'];v=lambda r:[int(n) for n in r.split('SimRuntime.iOS-')[1].split('-') if n.isdigit()];k=sorted([r for r in d if 'SimRuntime.iOS-' in r and any('iPhone' in x['name'] for x in d[r])],key=v);print([x['udid'] for x in d[k[-1]] if 'iPhone' in x['name']][0])")
+          UDID=$(python3 -c "import json;d=json.load(open('/tmp/sims.json'))['devices'];v=lambda r:[int(n) for n in r.split('SimRuntime.iOS-')[1].split('-') if n.isdigit()];k=sorted([r for r in d if 'SimRuntime.iOS-' in r and any('iPhone' in x['name'] for x in d[r])],key=v);p=[x for x in d[k[-1]] if 'iPhone' in x['name']];print(([x for x in p if 'Pro Max' in x['name']] or p)[0]['udid'])")
           xcrun simctl list devices | grep "$UDID"; xcrun simctl list runtimes
-          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl bootstatus "$UDID" -b > /dev/null
           xcrun simctl install "$UDID" "$(find /tmp/dd/Build/Products -name '*.app' -maxdepth 2 | head -1)"
           xcrun simctl launch "$UDID" com.imposternight.games
           sleep 15
-          xcrun simctl io "$UDID" screenshot /tmp/launch.png
+          xcrun simctl io "$UDID" screenshot /tmp/launch.png || true
           xcrun simctl spawn "$UDID" launchctl list | grep com.imposternight.games | grep -E '^[0-9]+' || { echo "APP IS NOT RUNNING AFTER LAUNCH"; exit 1; }
       - name: Use signing profiles
         script: xcode-project use-profiles --project work/ios/Shilla.xcodeproj
