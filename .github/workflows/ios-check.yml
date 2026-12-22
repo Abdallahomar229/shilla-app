@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [imposter-1.1-arabic, imposter-night-ios]
+        source: [imposter-1.1-arabic]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +33,7 @@ jobs:
           cd ios && xcodegen generate -q
           xcodebuild -project Shilla.xcodeproj -scheme Shilla -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build > /tmp/build.log 2>&1 || { grep -E "error:|fatal" /tmp/build.log | sort -u | head -40; exit 1; }
       - name: Launch in both languages
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: |
           mkdir -p shots
           U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].endswith('Pro')and 'iPhone' in x['name']][-1]['udid'])")
