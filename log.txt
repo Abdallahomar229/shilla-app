@@ -1,0 +1,40 @@
+2026-12-22 03:51:41.165 Df ImposterNight[16661:c751] [com.apple.xpc:connection] [0x1075c5900] invalidated after a failed init
+2026-12-22 03:51:41.166 E  ImposterNight[16661:c751] [com.apple.CoreTelephony:Client] Updating selectors after delegate addition failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was 
+2026-12-22 03:51:41.166 E  ImposterNight[16661:c751] [com.apple.CoreTelephony:Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection 
+2026-12-22 03:51:43.244 Df ImposterNight[16661:c750] [com.apple.xpc:connection] [0x1075c5900] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-22 03:51:44.947 Df ImposterNight[16661:c750] [com.apple.AppSSO:SOClient] configurationWithCompletion: success = YES, error = (null)
+2026-12-22 03:51:45.567 E  ImposterNight[16661:c734] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=L
+2026-12-22 03:51:45.567 E  ImposterNight[16661:c734] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-22 03:51:45.567 E  ImposterNight[16661:c734] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-22 03:51:45.567 E  ImposterNight[16661:c734] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-22 03:51:53.287 E  ImposterNight[16661:c734] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-22 03:51:53.475 E  ImposterNight[16661:c734] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-22 03:51:53.842 E  ImposterNight[16661:c7dd] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[16670] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-22 03:51:53.846 E  ImposterNight[16661:c7dd] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[16670] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-22 03:52:54.409 Df ImposterNight[17276:d13e] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-22 03:52:54.511 Df ImposterNight[17276:d12b] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-22 03:52:54.641 E  ImposterNight[17276:d13f] [com.apple.Accessibility:VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEn
+2026-12-22 03:52:54.739 E  ImposterNight[17276:d13d] [com.apple.Accessibility:VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEn
+2026-12-22 03:52:54.742 E  ImposterNight[17276:d13d] [com.apple.Accessibility:VoiceDBClient] Error fetching locales: DecodingError.keyNotFound: Key 'codingKey: CodingKeys(stringValue: "primary", intValue: nil)' not found in keyed decoding container. Debug desc
+2026-12-22 03:52:54.776 E  ImposterNight[17276:d13f] [com.apple.Accessibility:VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEn
+2026-12-22 03:52:54.777 E  ImposterNight[17276:d13f] [com.apple.Accessibility:VoiceDBClient] Error fetching voices: DecodingError.dataCorrupted: Data was corrupted. Debug description: Invalid container metadata for _UnkeyedDecodingContainer, found keyedGraphEn
+2026-12-22 03:52:54.778 E  ImposterNight[17276:d13f] [com.apple.Accessibility:VoiceDBClient] Error fetching locales: DecodingError.keyNotFound: Key 'codingKey: CodingKeys(stringValue: "primary", intValue: nil)' not found in keyed decoding container. Debug desc
+2026-12-22 03:52:55.040 E  ImposterNight[17276:d13b] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: AD69F733-43C3-4F4F-AF0A-E2E796AB
+2026-12-22 03:52:55.405 Df ImposterNight[17276:d13f] [com.apple.xpc:connection] [0x10a1c17c0] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-22 03:52:55.405 Df ImposterNight[17276:d13f] [com.apple.xpc:connection] [0x10a1c17c0] invalidated after a failed init
+2026-12-22 03:52:55.414 Df ImposterNight[17276:d13f] [com.apple.xpc:connection] [0x10a1c0640] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-22 03:52:55.414 Df ImposterNight[17276:d13f] [com.apple.xpc:connection] [0x10a1c0640] invalidated after a failed init
+2026-12-22 03:52:55.415 E  ImposterNight[17276:d13f] [com.apple.CoreTelephony:Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalida
+2026-12-22 03:52:55.416 E  ImposterNight[17276:d156] [com.apple.CoreTelephony:Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection 
+2026-12-22 03:52:55.417 Df ImposterNight[17276:d13f] [com.apple.xpc:connection] [0x10a1c0640] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-22 03:52:55.417 Df ImposterNight[17276:d13f] [com.apple.xpc:connection] [0x10a1c0640] invalidated after a failed init
+2026-12-22 03:52:55.420 E  ImposterNight[17276:d13f] [com.apple.CoreTelephony:Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalida
+2026-12-22 03:52:55.420 E  ImposterNight[17276:d156] [com.apple.CoreTelephony:Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection 
+2026-12-22 03:52:55.438 Df ImposterNight[17276:d156] [com.apple.xpc:connection] [0x10a1c0640] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-22 03:52:55.438 Df ImposterNight[17276:d156] [com.apple.xpc:connection] [0x10a1c0640] invalidated after a failed init
+2026-12-22 03:52:55.443 E  ImposterNight[17276:d156] [com.apple.CoreTelephony:Client] Updating selectors after delegate addition failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was 
+2026-12-22 03:52:55.443 E  ImposterNight[17276:d156] [com.apple.CoreTelephony:Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection 
+2026-12-22 03:52:56.495 Df ImposterNight[17276:d153] [com.apple.xpc:connection] [0x10a1c0140] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-22 03:52:57.530 E  ImposterNight[17276:d193] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[17280] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-22 03:52:57.533 E  ImposterNight[17276:d193] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[17280] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2026-12-22 03:52:57.534 E  ImposterNight[17276:d193] [com.apple.imageio:com.apple.WebKit.WebContent] WebContent[17280] makeImagePlus:3799: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
