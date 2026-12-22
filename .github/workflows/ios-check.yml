@@ -12,8 +12,14 @@ jobs:
   check:
     runs-on: macos-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [imposter-1.1-arabic, imposter-night-ios]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.source }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -36,9 +42,10 @@ jobs:
           for l in ar en; do
             xcrun simctl terminate "$U" com.imposternight.games 2>/dev/null || true
             xcrun simctl launch "$U" com.imposternight.games -AppleLanguages "($l)" >/dev/null
-            sleep 9
-            xcrun simctl io "$U" screenshot shots/$l.png >/dev/null 2>&1
+            sleep 12; xcrun simctl io "$U" screenshot shots/$l-12s.png >/dev/null 2>&1
+            sleep 25; xcrun simctl io "$U" screenshot shots/$l-37s.png >/dev/null 2>&1
           done
+          xcrun simctl spawn "$U" log show --last 3m --style compact --predicate 'process CONTAINS "Imposter" OR process CONTAINS "WebContent"' 2>/dev/null | grep -iE "error|fail|crash|exception" | cut -c1-260 | sort -u | tail -40 > shots/log.txt || true
           xcrun simctl spawn "$U" launchctl list | grep com.imposternight.games | grep -E '^[0-9]+' || { echo "APP IS NOT RUNNING"; exit 1; }
       - name: Publish screenshots to the ios-shots branch
         if: always()
@@ -46,4 +53,4 @@ jobs:
           cd shots && git init -q -b ios-shots
           git config user.name imposter-ci && git config user.email imposter-ci@users.noreply.github.com
           git add -A && git commit -q -m "shots ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-shots
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-shots:shots-${{ matrix.source }}
