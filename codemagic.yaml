@@ -12,7 +12,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.imposternight.games
       vars:
-        MARKETING_VERSION: "1.0.0"
+        MARKETING_VERSION: "1.1.0"
         VITE_SHOW_TEST_MODE: "false"
         VITE_REVIEW_UNLOCK: "false"
       node: 22

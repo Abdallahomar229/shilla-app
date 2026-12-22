@@ -14,7 +14,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     private let synth = AVSpeechSynthesizer()
     private var utteranceIds: [ObjectIdentifier: String] = [:]
     private let store = StoreBridge()
-    private let arabicVoice: AVSpeechSynthesisVoice? = WebViewController.pickArabicVoice()
+    private let voices = ["en": WebViewController.pickVoice("en-US"), "ar": WebViewController.pickVoice("ar")]
     private var audioReady = false
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
@@ -65,7 +65,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     // MARK: - الجسر (نفس أسماء نسخة أندرويد)
 
     private func bridgeScript() -> String {
-        let status = arabicVoice == nil ? -1 : 1
+        let hasEnglish = (voices["en"] ?? nil) != nil, hasArabic = (voices["ar"] ?? nil) != nil
         return """
         (function () {
           if (window.ShillaNative) return;
@@ -73,7 +73,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             try { window.webkit.messageHandlers.shilla.postMessage(m); } catch (e) {}
           };
           window.ShillaNative = {
-            ttsStatus: function () { return \(status); },
+            ttsStatus: function () { return (document.documentElement.lang === 'ar' ? \(hasArabic) : \(hasEnglish)) ? 1 : -1; },
             speak: function (t, r, id) { post({ fn: 'speak', text: String(t), rate: Number(r) || 1, id: String(id) }); },
             stop: function () { post({ fn: 'stop' }); },
             vibrate: function (ms) { post({ fn: 'vibrate', ms: Number(ms) || 0 }); },
@@ -122,12 +122,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
 
     // MARK: - الراوي (نطق عربي)
 
-    static func pickArabicVoice() -> AVSpeechSynthesisVoice? {
-        let voices = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.lowercased().hasPrefix("en-us") }
-        if let best = voices.max(by: { $0.quality.rawValue < $1.quality.rawValue }) {
-            return best
-        }
-        return AVSpeechSynthesisVoice(language: "en-US")
+    /// The best installed voice for a language ("en-US") or a language family ("ar").
+    static func pickVoice(_ language: String) -> AVSpeechSynthesisVoice? {
+        let match = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.lowercased().hasPrefix(language.lowercased()) }
+        return match.max(by: { $0.quality.rawValue < $1.quality.rawValue }) ?? AVSpeechSynthesisVoice(language: language == "ar" ? "ar-SA" : language)
     }
 
     private func prepareAudio() {
@@ -140,7 +138,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     }
 
     private func speak(_ text: String, rate: Float, id: String) {
-        guard let voice = arabicVoice, !text.isEmpty else {
+        let arabic = text.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) }
+        guard let voice = voices[arabic ? "ar" : "en"] ?? nil, !text.isEmpty else {
             ttsDone(id)
             return
         }

@@ -1,0 +1,49 @@
+name: iOS check (Imposter Night, English + Arabic)
+
+on:
+  push:
+    branches: [imposter-1.1-arabic]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build for the simulator
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)/Contents/Developer" || true
+          rm -rf work && mkdir work && unzip -q imposter-src.zip -d work && cp ios-fix/* work/ios/Shilla/
+          cd work && npm ci --no-audit --no-fund >/dev/null
+          VITE_APP_VERSION=1.1.0 VITE_SHOW_TEST_MODE=false VITE_REVIEW_UNLOCK=false npx vite build --outDir ios/web --emptyOutDir | tail -1
+          command -v xcodegen >/dev/null || brew install -q xcodegen
+          cd ios && xcodegen generate -q
+          xcodebuild -project Shilla.xcodeproj -scheme Shilla -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build > /tmp/build.log 2>&1 || { grep -E "error:|fatal" /tmp/build.log | sort -u | head -40; exit 1; }
+      - name: Launch in both languages
+        timeout-minutes: 15
+        run: |
+          mkdir -p shots
+          U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].endswith('Pro')and 'iPhone' in x['name']][-1]['udid'])")
+          xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b >/dev/null
+          xcrun simctl install "$U" "$(find /tmp/dd/Build/Products -name '*.app' -maxdepth 2 | head -1)"
+          for l in ar en; do
+            xcrun simctl terminate "$U" com.imposternight.games 2>/dev/null || true
+            xcrun simctl launch "$U" com.imposternight.games -AppleLanguages "($l)" >/dev/null
+            sleep 9
+            xcrun simctl io "$U" screenshot shots/$l.png >/dev/null 2>&1
+          done
+          xcrun simctl spawn "$U" launchctl list | grep com.imposternight.games | grep -E '^[0-9]+' || { echo "APP IS NOT RUNNING"; exit 1; }
+      - name: Publish screenshots to the ios-shots branch
+        if: always()
+        run: |
+          cd shots && git init -q -b ios-shots
+          git config user.name imposter-ci && git config user.email imposter-ci@users.noreply.github.com
+          git add -A && git commit -q -m "shots ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-shots
